@@ -961,9 +961,8 @@
   function closeContact(){ document.getElementById('contactModal').classList.remove('open'); document.body.style.overflow=''; resumeAll(); }
   // ── CONTACT FORM ──
   // Paste the Formspree form ID here (the part after /f/ in your endpoint, e.g. "xyzabcde").
-  // While it is empty, the form falls back to opening the visitor's email app.
+  // While it is empty, the form shows an error instead of sending.
   const FORMSPREE_ID = 'xvkrbpzb';
-  const CONTACT_EMAIL = 'niralinacharya@gmail.com';
 
   function contactStatus(msg, cls){ const el = document.getElementById('cf-status'); el.textContent = msg; el.className = 'modal-note' + (cls ? ' ' + cls : ''); }
 
@@ -977,11 +976,7 @@
     const subject = title + ' — via Personal Website';
 
     if (!FORMSPREE_ID) {
-      let body = details + '\n\n—————————————\nSent from Neerali Acharya’s personal website\n';
-      if (name)  body += 'From: ' + name + '\n';
-      if (email) body += 'Reply-to: ' + email + '\n';
-      window.location.href = 'mailto:' + CONTACT_EMAIL + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
-      closeContact();
+      contactStatus('Messaging is unavailable right now. Please reach me on LinkedIn instead.', 'err');
       return false;
     }
 
